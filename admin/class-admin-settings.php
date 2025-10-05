@@ -20,6 +20,8 @@ class Printful_Integration_Admin_Settings {
         add_action('wp_ajax_printful_test_connection', array($this, 'ajax_test_connection'));
         add_action('wp_ajax_printful_setup_webhooks', array($this, 'ajax_setup_webhooks'));
         add_action('wp_ajax_printful_clear_logs', array($this, 'ajax_clear_logs'));
+        
+        add_action('update_option_printful_integration_printful_api_key', array($this, 'reset_connection_status'));
     }
     
     /**
@@ -239,8 +241,14 @@ class Printful_Integration_Admin_Settings {
                     <div class="status-card">
                         <h3><?php _e('API Connection', 'printful-integration'); ?></h3>
                         <div class="status-indicator" id="api-status">
-                            <span class="status-dot unknown"></span>
-                            <span class="status-text"><?php _e('Unknown', 'printful-integration'); ?></span>
+                            <?php 
+                            $connection_status = get_option('printful_integration_connection_status', 'unknown');
+                            $status_class = $connection_status === 'connected' ? 'success' : ($connection_status === 'failed' ? 'error' : 'unknown');
+                            $status_text = $connection_status === 'connected' ? __('Connected', 'printful-integration') : 
+                                          ($connection_status === 'failed' ? __('Failed', 'printful-integration') : __('Unknown', 'printful-integration'));
+                            ?>
+                            <span class="status-dot <?php echo esc_attr($status_class); ?>"></span>
+                            <span class="status-text"><?php echo esc_html($status_text); ?></span>
                         </div>
                         <button type="button" class="button" id="test-connection">
                             <?php _e('Test Connection', 'printful-integration'); ?>
@@ -464,8 +472,12 @@ class Printful_Integration_Admin_Settings {
         $response = $printful_api->test_connection();
         
         if ($response['success']) {
+            update_option('printful_integration_connection_status', 'connected');
+            update_option('printful_integration_last_connection_test', current_time('timestamp'));
             wp_send_json_success(__('Connection successful!', 'printful-integration'));
         } else {
+            update_option('printful_integration_connection_status', 'failed');
+            update_option('printful_integration_last_connection_test', current_time('timestamp'));
             wp_send_json_error($response['error']);
         }
     }
@@ -522,6 +534,11 @@ class Printful_Integration_Admin_Settings {
         $wpdb->query("TRUNCATE TABLE {$wpdb->prefix}printful_webhook_logs");
         
         wp_send_json_success(__('Logs cleared successfully!', 'printful-integration'));
+    }
+    
+    public function reset_connection_status() {
+        delete_option('printful_integration_connection_status');
+        delete_option('printful_integration_last_connection_test');
     }
     
     /**

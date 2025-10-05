@@ -19,14 +19,15 @@ class Printful_API {
         $url = $this->api_base_url . ltrim($endpoint, '/');
         
         $headers = array(
-            'Authorization' => 'Bearer ' . $this->api_key,
             'Content-Type' => 'application/json',
             'User-Agent' => 'WordPress Printful Integration Plugin/' . PRINTFUL_INTEGRATION_VERSION
         );
         
-        // Add store ID header if available
-        if (!empty($this->store_id)) {
-            $headers['X-PF-Store-Id'] = $this->store_id;
+        // Set authorization header - use Basic Auth with store ID for sync endpoints
+        if (!empty($this->store_id) && strpos($endpoint, 'sync/') === 0) {
+            $headers['Authorization'] = 'Basic ' . base64_encode($this->api_key . ':' . $this->store_id);
+        } else {
+            $headers['Authorization'] = 'Bearer ' . $this->api_key;
         }
         
         $args = array(
@@ -104,7 +105,7 @@ class Printful_API {
         }
         
         $query_string = !empty($params) ? '?' . http_build_query($params) : '';
-        return $this->make_request('stores/' . $this->store_id . '/sync/products' . $query_string);
+        return $this->make_request('sync/products' . $query_string);
     }
     
     public function create_sync_product($product_data) {
@@ -115,31 +116,19 @@ class Printful_API {
             );
         }
         
-        return $this->make_request('stores/' . $this->store_id . '/sync/products', 'POST', $product_data);
+        return $this->make_request('sync/products', 'POST', $product_data);
     }
     
     public function get_sync_product($sync_product_id) {
-        if (!empty($this->store_id)) {
-            return $this->make_request('stores/' . $this->store_id . '/sync/products/' . $sync_product_id);
-        } else {
-            return $this->make_request('sync/products/' . $sync_product_id);
-        }
+        return $this->make_request('sync/products/' . $sync_product_id);
     }
     
     public function update_sync_product($sync_product_id, $product_data) {
-        if (!empty($this->store_id)) {
-            return $this->make_request('stores/' . $this->store_id . '/sync/products/' . $sync_product_id, 'PUT', $product_data);
-        } else {
-            return $this->make_request('sync/products/' . $sync_product_id, 'PUT', $product_data);
-        }
+        return $this->make_request('sync/products/' . $sync_product_id, 'PUT', $product_data);
     }
     
     public function delete_sync_product($sync_product_id) {
-        if (!empty($this->store_id)) {
-            return $this->make_request('stores/' . $this->store_id . '/sync/products/' . $sync_product_id, 'DELETE');
-        } else {
-            return $this->make_request('sync/products/' . $sync_product_id, 'DELETE');
-        }
+        return $this->make_request('sync/products/' . $sync_product_id, 'DELETE');
     }
     
     /**

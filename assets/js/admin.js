@@ -52,11 +52,11 @@
                 },
                 success: function(response) {
                     if (response.success) {
-                        PrintfulAdmin.showNotification(printful_admin.strings.connection_successful, 'success');
-                        PrintfulAdmin.updateStatusIndicator($statusIndicator, 'connected', 'Connected');
+                        PrintfulAdmin.showNotification('Connection successful!', 'success');
+                        PrintfulAdmin.updateStatusIndicator($statusIndicator, 'success', 'Connected');
                     } else {
-                        PrintfulAdmin.showNotification(printful_admin.strings.connection_failed + ' ' + response.data, 'error');
-                        PrintfulAdmin.updateStatusIndicator($statusIndicator, 'disconnected', 'Connection Failed');
+                        PrintfulAdmin.showNotification('Connection failed: ' + response.data, 'error');
+                        PrintfulAdmin.updateStatusIndicator($statusIndicator, 'error', 'Failed');
                     }
                 },
                 error: function() {
@@ -416,7 +416,7 @@
             var $dot = $indicator.find('.status-dot');
             var $text = $indicator.find('.status-text');
             
-            $dot.removeClass('connected disconnected error warning unknown').addClass(status);
+            $dot.removeClass('success error warning unknown').addClass(status);
             $text.text(text);
         },
         
