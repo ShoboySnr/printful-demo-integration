@@ -23,11 +23,12 @@ class Printful_API {
             'User-Agent' => 'WordPress Printful Integration Plugin/' . PRINTFUL_INTEGRATION_VERSION
         );
         
-        // Set authorization header - use Basic Auth with store ID for sync endpoints
+        // Use Bearer token authentication for all endpoints
+        $headers['Authorization'] = 'Bearer ' . $this->api_key;
+        
+        // Add store ID header for sync endpoints
         if (!empty($this->store_id) && strpos($endpoint, 'sync/') === 0) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->api_key . ':' . $this->store_id);
-        } else {
-            $headers['Authorization'] = 'Bearer ' . $this->api_key;
+            $headers['X-PF-Store-Id'] = $this->store_id;
         }
         
         $args = array(
@@ -100,7 +101,7 @@ class Printful_API {
         if (empty($this->store_id)) {
             return array(
                 'success' => false,
-                'error' => 'Store ID is required for sync operations. Please configure your Printful Store ID in the plugin settings.'
+                'error' => 'Store ID is required for sync operations. Please configure your Printful Store ID in the plugin settings. Make sure you are using an OAuth 2.0 token from https://developers.printful.com/'
             );
         }
         
@@ -112,7 +113,7 @@ class Printful_API {
         if (empty($this->store_id)) {
             return array(
                 'success' => false,
-                'error' => 'Store ID is required for sync operations. Please configure your Printful Store ID in the plugin settings.'
+                'error' => 'Store ID is required for sync operations. Please configure your Printful Store ID in the plugin settings. Make sure you are using an OAuth 2.0 token from https://developers.printful.com/'
             );
         }
         

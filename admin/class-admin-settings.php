@@ -359,7 +359,8 @@ class Printful_Integration_Admin_Settings {
      * Render API settings section
      */
     public function render_api_settings_section() {
-        echo '<p>' . __('Configure your Printful API credentials. You can get these from your Printful Developer Portal.', 'printful-integration') . '</p>';
+        echo '<p>' . __('Configure your Printful OAuth 2.0 API credentials. Create a new OAuth 2.0 token at <a href="https://developers.printful.com/" target="_blank">https://developers.printful.com/</a>', 'printful-integration') . '</p>';
+        echo '<p><strong>' . __('Note:', 'printful-integration') . '</strong> ' . __('Basic API authentication is no longer supported. You must use OAuth 2.0 tokens.', 'printful-integration') . '</p>';
     }
     
     /**
@@ -368,7 +369,7 @@ class Printful_Integration_Admin_Settings {
     public function render_api_key_field() {
         $value = get_option('printful_integration_printful_api_key', '');
         echo '<input type="password" name="printful_integration_printful_api_key" value="' . esc_attr($value) . '" class="regular-text" />';
-        echo '<p class="description">' . __('Your Printful API key from the Developer Portal', 'printful-integration') . '</p>';
+        echo '<p class="description">' . __('Your Printful OAuth 2.0 token from the Developer Portal (not the old API key)', 'printful-integration') . '</p>';
     }
     
     /**
