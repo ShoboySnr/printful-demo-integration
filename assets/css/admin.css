@@ -1,0 +1,508 @@
+/* Admin Styles */
+.printful-admin-header {
+    margin-bottom: 20px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+}
+
+.printful-status-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.status-card {
+    padding: 20px;
+    background: #f9f9f9;
+    border: 1px solid #e1e1e1;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.status-card h3 {
+    margin: 0 0 15px 0;
+    font-size: 16px;
+    color: #23282d;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.status-dot.connected,
+.status-dot.success {
+    background-color: #46b450;
+}
+
+.status-dot.disconnected,
+.status-dot.error {
+    background-color: #dc3232;
+}
+
+.status-dot.warning {
+    background-color: #ffb900;
+}
+
+.status-dot.unknown {
+    background-color: #72aee6;
+}
+
+.status-text {
+    font-weight: 500;
+}
+
+.sync-status {
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.sync-status.not_synced {
+    background: #f0f0f1;
+    color: #646970;
+}
+
+.sync-status.syncing {
+    background: #e7f3ff;
+    color: #0073aa;
+}
+
+.sync-status.synced {
+    background: #edfaef;
+    color: #008a00;
+}
+
+.sync-status.error {
+    background: #fbeaea;
+    color: #d63638;
+}
+
+.printful-status {
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.printful-status.draft {
+    background: #f0f0f1;
+    color: #646970;
+}
+
+.printful-status.pending {
+    background: #fcf9e8;
+    color: #996800;
+}
+
+.printful-status.inprocess {
+    background: #e7f3ff;
+    color: #0073aa;
+}
+
+.printful-status.fulfilled {
+    background: #edfaef;
+    color: #008a00;
+}
+
+.printful-status.shipped {
+    background: #d5e5d6;
+    color: #135e96;
+}
+
+.printful-status.failed,
+.printful-status.canceled {
+    background: #fbeaea;
+    color: #d63638;
+}
+
+.printful-status.onhold {
+    background: #fcf9e8;
+    color: #996800;
+}
+
+.printful-sync-actions {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+}
+
+.printful-sync-actions .button {
+    margin-right: 10px;
+}
+
+.printful-sync-status {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+}
+
+.sync-progress {
+    margin-bottom: 15px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 20px;
+    background: #f0f0f1;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0073aa, #005177);
+    transition: width 0.3s ease;
+}
+
+.progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.sync-log {
+    max-height: 200px;
+    overflow-y: auto;
+    background: #f9f9f9;
+    border: 1px solid #e1e1e1;
+    border-radius: 4px;
+    padding: 10px;
+    font-family: monospace;
+    font-size: 12px;
+}
+
+.sync-log-entry {
+    margin-bottom: 5px;
+    padding: 5px;
+    border-radius: 3px;
+}
+
+.sync-log-entry.success {
+    background: #edfaef;
+    color: #008a00;
+}
+
+.sync-log-entry.error {
+    background: #fbeaea;
+    color: #d63638;
+}
+
+.sync-log-entry.info {
+    background: #e7f3ff;
+    color: #0073aa;
+}
+
+.printful-order-details {
+    font-size: 13px;
+}
+
+.printful-order-details p {
+    margin-bottom: 10px;
+}
+
+.printful-order-details strong {
+    display: block;
+    margin-bottom: 3px;
+    color: #23282d;
+}
+
+.printful-order-details .button {
+    margin-right: 5px;
+    margin-bottom: 5px;
+}
+
+.log-tabs {
+    margin-bottom: 15px;
+    border-bottom: 1px solid #ccd0d4;
+}
+
+.log-tab {
+    padding: 10px 20px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    font-size: 14px;
+    color: #646970;
+    transition: all 0.2s ease;
+}
+
+.log-tab:hover {
+    color: #0073aa;
+}
+
+.log-tab.active {
+    color: #0073aa;
+    border-bottom-color: #0073aa;
+    font-weight: 600;
+}
+
+.log-content {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+}
+
+.log-status {
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.log-status.success {
+    background: #edfaef;
+    color: #008a00;
+}
+
+.log-status.error {
+    background: #fbeaea;
+    color: #d63638;
+}
+
+.log-status.info {
+    background: #e7f3ff;
+    color: #0073aa;
+}
+
+.printful-overview-widget .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.printful-overview-widget .stat-item {
+    text-align: center;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 4px;
+    border: 1px solid #e1e1e1;
+}
+
+.printful-overview-widget .stat-number {
+    font-size: 28px;
+    font-weight: bold;
+    color: #0073aa;
+    line-height: 1;
+}
+
+.printful-overview-widget .stat-label {
+    font-size: 12px;
+    color: #646970;
+    margin-top: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.printful-overview-widget .widget-actions {
+    text-align: center;
+    padding-top: 15px;
+    border-top: 1px solid #e1e1e1;
+}
+
+.printful-overview-widget .widget-actions .button {
+    margin: 0 5px;
+}
+
+@media (max-width: 782px) {
+    .printful-status-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .printful-overview-widget .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .printful-sync-actions .button {
+        display: block;
+        width: 100%;
+        margin-bottom: 10px;
+        margin-right: 0;
+    }
+}
+
+.printful-loading {
+    position: relative;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.printful-loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #0073aa;
+    border-radius: 50%;
+    animation: printful-spin 1s linear infinite;
+}
+
+@keyframes printful-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.printful-notification {
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    border-left: 4px solid;
+}
+
+.printful-notification.success {
+    background: #edfaef;
+    border-left-color: #008a00;
+    color: #155724;
+}
+
+.printful-notification.error {
+    background: #fbeaea;
+    border-left-color: #d63638;
+    color: #721c24;
+}
+
+.printful-notification.warning {
+    background: #fcf9e8;
+    border-left-color: #996800;
+    color: #856404;
+}
+
+.printful-notification.info {
+    background: #e7f3ff;
+    border-left-color: #0073aa;
+    color: #004085;
+}
+
+.printful-form-section {
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+}
+
+.printful-form-section h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e1e1e1;
+    color: #23282d;
+}
+
+.printful-field-group {
+    margin-bottom: 20px;
+}
+
+.printful-field-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #23282d;
+}
+
+.printful-field-group .description {
+    margin-top: 5px;
+    font-size: 13px;
+    color: #646970;
+    font-style: italic;
+}
+
+.printful-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.printful-table th,
+.printful-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #e1e1e1;
+}
+
+.printful-table th {
+    background: #f9f9f9;
+    font-weight: 600;
+    color: #23282d;
+}
+
+.printful-table tr:last-child td {
+    border-bottom: none;
+}
+
+.printful-table tr:hover {
+    background: #f9f9f9;
+}
+
+.button.printful-primary {
+    background: #0073aa;
+    border-color: #005177;
+    color: #fff;
+}
+
+.button.printful-primary:hover {
+    background: #005177;
+    border-color: #003c56;
+}
+
+.button.printful-secondary {
+    background: #f0f0f1;
+    border-color: #c3c4c7;
+    color: #50575e;
+}
+
+.button.printful-secondary:hover {
+    background: #e9e9ea;
+    border-color: #8c8f94;
+}
+
+.printful-text-center { text-align: center; }
+.printful-text-right { text-align: right; }
+.printful-text-left { text-align: left; }
+
+.printful-mb-0 { margin-bottom: 0; }
+.printful-mb-10 { margin-bottom: 10px; }
+.printful-mb-15 { margin-bottom: 15px; }
+.printful-mb-20 { margin-bottom: 20px; }
+
+.printful-mt-0 { margin-top: 0; }
+.printful-mt-10 { margin-top: 10px; }
+.printful-mt-15 { margin-top: 15px; }
+.printful-mt-20 { margin-top: 20px; }
+
+.printful-hidden { display: none; }
+.printful-visible { display: block; }
